@@ -6,20 +6,20 @@
 class JOURNAL
 {
 private:
-    STUDENT* spisok;  // динамический массив студентов
-    int kolichestvo;    // текущее количество
+    STUDENT* spisok;
+    int kolichestvo;
 
 public:
     JOURNAL();
     ~JOURNAL();
 
-    void Add();       // добавить студента
-    void ShowAll();     // показать всех
-    void Sort();            // сортировка
-    void Filter();               // показать студентов с оценками 4 и 5
-    void DeleteIndex();             // удалить по индексу
-    void Clear();                       // очистить журнал
+    void AddSet();       // добавить через Set()
+    void AddOperator();     // добавить через >>
+    void ShowAll();             // вывести всех
+    void Sort();                    // сортировать по среднему баллу
+    void Filter();                      // вывести только 4 и 5
+    void DeleteIndex();                     // удалить по индексу
+    void Clear();                               // очистить журнал
 };
 
 #endif
-

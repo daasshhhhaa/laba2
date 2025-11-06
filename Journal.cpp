@@ -1,4 +1,5 @@
 #include "Journal.h"
+#include <iomanip>
 
 JOURNAL::JOURNAL()
 {
@@ -13,32 +14,129 @@ JOURNAL::~JOURNAL()
     delete[] spisok;
 }
 
-void JOURNAL::Add()
+void JOURNAL::AddSet()
 {
-    cout << "[Add] добавить студента пока не реализовано" << endl;
+    cout << "\n---- добавление студента (Set) ----" << endl;
+    STUDENT nov;
+    nov.Set();
+
+    STUDENT* temp = new STUDENT[kolichestvo + 1];
+    for (int i = 0; i < kolichestvo; i++)
+        temp[i] = spisok[i];
+    temp[kolichestvo] = nov;
+
+    delete[] spisok;
+    spisok = temp;
+    kolichestvo++;
+
+    cout << "добавлен студент (Set)" << endl;
+}
+
+void JOURNAL::AddOperator()
+{
+    cout << "\n---- добавление студента (>>) ----" << endl;
+    STUDENT nov;
+    cin >> nov;
+
+    STUDENT* temp = new STUDENT[kolichestvo + 1];
+    for (int i = 0; i < kolichestvo; i++)
+        temp[i] = spisok[i];
+    temp[kolichestvo] = nov;
+
+    delete[] spisok;
+    spisok = temp;
+    kolichestvo++;
+
+    cout << "добавлен студент (operator>>)" << endl;
 }
 
 void JOURNAL::ShowAll()
 {
-    cout << "[ShowAll] пока не реализовано" << endl;
+    if (kolichestvo == 0)
+    {
+        cout << "журнал пуст" << endl;
+        return;
+    }
+
+    cout << "\n--- список студентов ---" << endl;
+    for (int i = 0; i < kolichestvo; i++)
+    {
+        cout << "є " << setw(2) << i << ": ";
+        spisok[i].Get();
+    }
 }
 
 void JOURNAL::Sort()
 {
-    cout << "[Sort] пока не реализовано" << endl;
+    if (kolichestvo < 2)
+    {
+        cout << "мало данных дл€ сортировки" << endl;
+        return;
+    }
+
+    for (int i = 0; i < kolichestvo - 1; i++)
+        for (int j = 0; j < kolichestvo - i - 1; j++)
+            if (spisok[j].Srednee() > spisok[j + 1].Srednee())
+            {
+                STUDENT tmp = spisok[j];
+                spisok[j] = spisok[j + 1];
+                spisok[j + 1] = tmp;
+            }
+
+    cout << "отсортировано по возрастанию среднего балла" << endl;
 }
 
 void JOURNAL::Filter()
 {
-    cout << "[Filter] пока не реализовано" << endl;
+    bool nayden = false;
+    for (int i = 0; i < kolichestvo; i++)
+    {
+        if (spisok[i].Tolko4i5())
+        {
+            cout << spisok[i].GetFio() << " Ч группа " << spisok[i].GetGruppa() << endl;
+            nayden = true;
+        }
+    }
+    if (!nayden)
+        cout << "нет студентов с оценками только 4 и 5" << endl;
 }
 
 void JOURNAL::DeleteIndex()
 {
-    cout << "[DeleteIndex] пока не реализовано" << endl;
+    if (kolichestvo == 0)
+    {
+        cout << "журнал пуст" << endl;
+        return;
+    }
+
+    int idx;
+    cout << "номер студента дл€ удалени€: ";
+    cin >> idx;
+    cin.ignore();
+
+    if (idx < 0 || idx >= kolichestvo)
+    {
+        cout << "ошибка: нет такого индекса" << endl;
+        return;
+    }
+
+    STUDENT* temp = new STUDENT[kolichestvo - 1];
+    int k = 0;
+    for (int i = 0; i < kolichestvo; i++)
+        if (i != idx)
+            temp[k++] = spisok[i];
+
+    delete[] spisok;
+    spisok = temp;
+    kolichestvo--;
+
+    cout << "удалено" << endl;
 }
 
 void JOURNAL::Clear()
 {
-    cout << "[Clear] пока не реализовано" << endl;
+    delete[] spisok;
+    spisok = nullptr;
+    kolichestvo = 0;
+    cout << "журнал очищен" << endl;
 }

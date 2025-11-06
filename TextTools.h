@@ -3,18 +3,16 @@
 
 #include <iostream>
 #include <string>
-
 using namespace std;
 
-//  ласс дл€ работы с текстами и файлами (часть 2)
+// класс дл€ второй части Ч работа с файлами и строками
 class TEXTTOOLS
 {
 public:
     TEXTTOOLS();
     ~TEXTTOOLS();
 
-    void ProcessFile(); // считать файл и обработать
+    void ProcessFile();     // вывести предложени€ с заданным словом
 };
 
 #endif
-
